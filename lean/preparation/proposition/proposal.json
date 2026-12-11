@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, is every density matrix $\\rho$ on $(\\mathbb C^2)^{\\otimes d}$ whose range lies in the symmetric subspace and whose Dicke matrix has the real Toeplitz form below fully separable?",
+      "id": "universal-multiqubit-scope",
+      "lean_fragment": "  ∀ (d : ℕ), 2 ≤ d → ∀ coefficients : Fin (d + 1) → ℝ,\n    let dicke : Fin (d + 1) → (Fin d → Fin 2) → ℂ := fun j word =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $0\\le j\\le d$, the unit Dicke vector $D_{d,j}$ is the equal superposition, with positive amplitudes, of the computational basis words of length $d$ that contain exactly $j$ zeros.",
+      "id": "normalized-dicke-basis",
+      "lean_fragment": "    let dicke : Fin (d + 1) → (Fin d → Fin 2) → ℂ := fun j word =>\n      if (Finset.univ.filter (fun k => word k = 0)).card = j.val then\n        (↑(Real.sqrt (Nat.choose d j.val : ℝ)) : ℂ)⁻¹\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho=\\sum_{i,j=0}^{d}a_{|i-j|}\\,|D_{d,i}\\rangle\\langle D_{d,j}|,\\qquad a_0,\\ldots,a_d\\in\\mathbb R.\n$$",
+      "id": "real-toeplitz-expansion",
+      "lean_fragment": "    let offset : Fin (d + 1) → Fin (d + 1) → Fin (d + 1) := fun i j =>\n      if i.val ≤ j.val then\n        ⟨j.val - i.val, lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩\n      else\n        ⟨i.val - j.val, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩\n    let ρ : Matrix (Fin d → Fin 2) (Fin d → Fin 2) ℂ := fun u w =>\n      ∑ i : Fin (d + 1), ∑ j : Fin (d + 1),\n        (coefficients (offset i j) : ℂ) * dicke i u * star (dicke j w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density-conditions",
+      "lean_fragment": "ρ.PosSemidef → Matrix.trace ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full separability means that the density matrix is a finite convex combination of projectors onto tensor products of unit local complex vectors. The weights are strictly positive real numbers and sum to one.",
+      "id": "finite-full-separability",
+      "lean_fragment": "      ∃ (m : ℕ) (weights : Fin m → ℝ) (vectors : Fin m → Fin d → Fin 2 → ℂ),\n        (∀ s, 0 < weights s) ∧ (∑ s, weights s) = 1 ∧\n        (∀ s k, (∑ j, Complex.normSq (vectors s k j)) = 1) ∧\n        ∀ u w, ρ u w = ∑ s, (weights s : ℂ) *\n          ((∏ k, vectors s k (u k)) * star (∏ k, vectors s k (w k)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47b8f8ff7a218f1fa41ebc9e11a799dbcee56965",
+  "reading": {
+    "en": {
+      "contribution": "This formulation spells out the unit Dicke vectors, the density conditions, and the requirement of a finite mixture of unit product state projectors.",
+      "credit": "Lin Chen, Delin Chu, Lilong Qian and Yi Shen state Conjecture Two and repeat the question in the conclusion of their fixed preprint.",
+      "motivation": "The authors ask whether the real Toeplitz pattern in the Dicke basis of a symmetric multiqubit density matrix is enough to ensure full separability.",
+      "statement": "For every integer $d\\ge 2$, is every density matrix $\\rho$ on $(\\mathbb C^2)^{\\otimes d}$ whose range lies in the symmetric subspace and whose Dicke matrix has the real Toeplitz form below fully separable?",
+      "title": "Are symmetric multiqubit states with real Toeplitz Dicke matrices fully separable?"
+    },
+    "zh": {
+      "contribution": "本陈述明确了单位 Dicke 向量的振幅、密度矩阵的条件，以及由单位纯积态投影构成有限凸组合的要求。",
+      "credit": "Lin Chen、Delin Chu、Lilong Qian 和 Yi Shen 在固定预印本中提出猜想二，并在结论第一项再次提问。",
+      "motivation": "作者询问多量子比特对称态在正交归一的 Dicke 基下具有实托普利茨形式，是否足以保证全可分性。",
+      "statement": "对每个整数 $d\\ge 2$，在 $(\\mathbb C^2)^{\\otimes d}$ 上，像空间包含于对称子空间且 Dicke 矩阵具有下述实托普利茨形式的每个密度矩阵 $\\rho$，是否都全可分？",
+      "title": "Dicke 基下具有实托普利茨矩阵的多量子比特对称态是否全可分？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083853-AE0B-ChenChuQianShenToeplitzQubitSeparability",
+  "review_scope": {
+    "boundary_cases": "Two parties are included. Both endpoint Dicke vectors are singleton words. Singular density matrices are permitted, and an empty convex combination is excluded by the weight sum.",
+    "correspondence": {
+      "conclusion": "Every qualifying state should admit a finite convex mixture of projectors onto tensor products of complex unit local vectors.",
+      "correspondence": "The target ranges over the coefficient vectors of all such operators. The normalized Dicke expansion makes the support condition automatic, and entrywise equality of the mixture gives operator equality.",
+      "definitions": "Page two gives the density condition, the symmetric range and the orthonormal Dicke basis. Page three, item two of Definition Two, fixes full separability. Page thirteen specifies the Dicke matrix.",
+      "hypotheses": "The state has at least two qubit parties, is positive semidefinite with trace one, has range in the symmetric subspace, and has real Dicke entries constant on diagonals of the same absolute distance.",
+      "reviewer": "site-review-aUP0kKX5oGCHe18R-tCVydYDDq7yCzgNvJIpfZyD8e4",
+      "scope": "The affirmative implication represents the question about Conjecture Two. Conclusion item two asks a distinct question about fully index-symmetric qutrit states.",
+      "source_statement": "Conjecture Two and Equations One Hundred Six and One Hundred Seven in Section Five, subsection D, page fourteen. Item one of the conclusion on that page explicitly asks whether the conjecture is true."
+    },
+    "dependencies": "The source correspondence uses the normalized Dicke basis and the paper’s definition of full separability. The frozen Lean declaration imports Mathlib and defines the relevant objects directly.",
+    "domains": "Finite natural party counts at least two, word bases with two local labels, real Toeplitz coefficients, complex matrix entries, and finite mixtures of unit complex local vectors.",
+    "nonvacuity": "For every allowed party count a uniform density operator on the symmetric space has scalar Dicke matrix and satisfies the antecedents.",
+    "preparer": "site-publication-47b8f8ff7a218f1fa41ebc9e11a799dbcee56965",
+    "reviewer": "site-review-aUP0kKX5oGCHe18R-tCVydYDDq7yCzgNvJIpfZyD8e4",
+    "source_sha256": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94",
+    "target_digest": "9ddf09ca6336a0105dfc5836bed8c83f709e71d9717cd05f80800b92eef6c019"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lin Chen",
+      "Delin Chu",
+      "Lilong Qian",
+      "Yi Shen"
+    ],
+    "locator": "Section Five, subsection D, Conjecture Two and Equations One Hundred Six and One Hundred Seven, page fourteen. Section Six, Conclusion, item one, on the same page.",
+    "path": "README.md",
+    "prior_credit": "Lin Chen, Delin Chu, Lilong Qian and Yi Shen state Conjecture Two and explicitly ask whether it holds.",
+    "revision": "47b8f8ff7a218f1fa41ebc9e11a799dbcee56965",
+    "sha256": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94"
+  },
+  "source_digest": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94",
+  "sources": {
+    "README.md": {
+      "sha256": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d → ∀ coefficients : Fin (d + 1) → ℝ,\n    let dicke : Fin (d + 1) → (Fin d → Fin 2) → ℂ := fun j word =>\n      if (Finset.univ.filter (fun k => word k = 0)).card = j.val then\n        (↑(Real.sqrt (Nat.choose d j.val : ℝ)) : ℂ)⁻¹\n      else 0\n    let offset : Fin (d + 1) → Fin (d + 1) → Fin (d + 1) := fun i j =>\n      if i.val ≤ j.val then\n        ⟨j.val - i.val, lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩\n      else\n        ⟨i.val - j.val, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩\n    let ρ : Matrix (Fin d → Fin 2) (Fin d → Fin 2) ℂ := fun u w =>\n      ∑ i : Fin (d + 1), ∑ j : Fin (d + 1),\n        (coefficients (offset i j) : ℂ) * dicke i u * star (dicke j w)\n    ρ.PosSemidef → Matrix.trace ρ = 1 →\n      ∃ (m : ℕ) (weights : Fin m → ℝ) (vectors : Fin m → Fin d → Fin 2 → ℂ),\n        (∀ s, 0 < weights s) ∧ (∑ s, weights s) = 1 ∧\n        (∀ s k, (∑ j, Complex.normSq (vectors s k j)) = 1) ∧\n        ∀ u w, ρ u w = ∑ s, (weights s : ℂ) *\n          ((∏ k, vectors s k (u k)) * star (∏ k, vectors s k (w k)))\n",
+    "state": "preparing",
+    "target_digest": "9ddf09ca6336a0105dfc5836bed8c83f709e71d9717cd05f80800b92eef6c019"
+  },
+  "target_id": "proposition"
+}

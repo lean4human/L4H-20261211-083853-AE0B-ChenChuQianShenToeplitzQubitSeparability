@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bipartite case is included by the explicit lower bound of two. Every larger finite number of parties is also included.",
+      "clause": "universal-multiqubit-scope",
+      "conclusion": "The question asks whether every such state is fully separable. The target keeps that universal implication as the affirmative proposition.",
+      "definitions": "The functions from the party indices to the two local labels index a computational basis of the complex tensor product of the local qubit spaces.",
+      "dependencies": "Preliminaries on page two define the tensor system and the symmetric range. The Dicke coordinates on page thirteen identify the local qubit dimension.",
+      "hypotheses": "The symmetric range and Toeplitz form are encoded by the Dicke expansion certified in the next clauses. The density premises constrain the constructed operator.",
+      "nonvacuity": "For each allowed party count the normalized projector onto the symmetric subspace gives an admissible state with scalar Dicke matrix.",
+      "quantifiers": "For every number of parties of at least two, the target ranges over every vector of real Toeplitz coefficients. The state is determined by those coefficients.",
+      "scope_and_credit": "Chen, Chu, Qian and Shen ask this question in Conjecture Two and repeat it as item one of the conclusion on page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and maximal Dicke indices each give one computational basis word with unit amplitude, as in the orthonormal basis convention.",
+      "clause": "normalized-dicke-basis",
+      "conclusion": "The amplitudes give unit vectors with disjoint supports. These vectors span the symmetric subspace because each invariant vector is constant on the word classes.",
+      "definitions": "The Dicke coefficient is the reciprocal of the square root of the binomial count on the indicated word class. The distinct words are counted exactly once.",
+      "dependencies": "Equation Five and its surrounding text specify the orthonormal Dicke basis. The binomial normalization uses the distinct arrangements of zeros and ones.",
+      "hypotheses": "For each allowed index the binomial count is positive. Permutations of the parties preserve the zero count and act transitively on words with a fixed count.",
+      "nonvacuity": "Every index from zero through the number of parties has at least one word of that zero count, so all the indicated basis vectors are present.",
+      "quantifiers": "For each Dicke index from zero through the number of parties and every computational basis word, the amplitude is given by its number of zero labels.",
+      "scope_and_credit": "The convention follows the explicit orthonormality assertion in the authors’ preliminaries. Summing all permutations with multiplicity would require a corresponding normalization correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero offset gives the whole principal diagonal. The largest offset occurs at the two opposite corners of the Dicke matrix, and both receive the same coefficient.",
+      "clause": "real-toeplitz-expansion",
+      "conclusion": "The double sum is Equation One Hundred Seven regrouped by diagonal distance. It gives exactly the symmetric-range operators whose Dicke matrices have the real Toeplitz form of Equation One Hundred Six.",
+      "definitions": "The two branches compute the nonnegative difference of the larger and smaller indices. The summand uses the ket amplitude and the conjugated bra amplitude.",
+      "dependencies": "Equation Ninety-Eight identifies Dicke matrix entries. A Hermitian operator with symmetric range is also zero on the orthogonal complement, so expansion in this basis recovers the full operator.",
+      "hypotheses": "Equation One Hundred Six uses the same coefficient on both diagonals at a given distance. Hermiticity of a density matrix makes such coefficients real.",
+      "nonvacuity": "Using reciprocal symmetric subspace dimension on the principal diagonal and zero on the other diagonals gives positive semidefiniteness and trace one.",
+      "quantifiers": "The coefficient vector has one real entry for each offset from zero through the number of parties. Both basis indices independently range from zero through that number.",
+      "scope_and_credit": "Equations One Hundred Six and One Hundred Seven in subsection D are equivalent forms of one hypothesis of Conjecture Two. They leave the individual off-diagonal coefficients free subject to the density premises.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are permitted, so rank deficient states remain in scope. The zero operator fails the trace-one condition.",
+      "clause": "density-conditions",
+      "conclusion": "With both antecedents, the Toeplitz operator is a normalized quantum state and the full separability obligation follows as the conjectured conclusion.",
+      "definitions": "Positive semidefiniteness of the complex matrix includes Hermiticity. Matrix trace is the sum of diagonal entries in the full computational word basis.",
+      "dependencies": "Section Two on page two defines a density matrix before Equation Two. Orthonormal Dicke coordinates and a computational basis give the same trace for this operator.",
+      "hypotheses": "Positive semidefiniteness and unit trace are separate antecedents of one implication and must hold together for the resulting coefficient vector.",
+      "nonvacuity": "The normalized symmetric projector satisfies both conditions for each allowed number of parties. Its Dicke matrix is a positive scalar times the identity.",
+      "quantifiers": "Both density conditions apply to the operator produced for every allowed party count and coefficient vector.",
+      "scope_and_credit": "These are the density assumptions of the four original authors. Conjecture Two imposes no partial-transpose condition, full-rank condition or complete index symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family has total weight zero and cannot qualify. Terms of zero weight can be dropped, and arbitrary complex local vectors with norm one are permitted.",
+      "clause": "finite-full-separability",
+      "conclusion": "The resulting entrywise equality states precisely that the density matrix is a finite convex combination of projectors onto unit product vectors.",
+      "definitions": "The product over all parties is a tensor product amplitude. Its outer product with the conjugate gives the entries of the projector onto that product vector.",
+      "dependencies": "Equations One and Four and item two of Definition Two define the convex mixture and the multipartite product. The norm uses the local computational basis.",
+      "hypotheses": "The real weights are strictly positive and sum to one. The sum of squared complex moduli of the two local coordinates is one for every factor.",
+      "nonvacuity": "For the definition alone, a projector onto any unit pure product vector is represented by one term with weight one. This illustrates the definition without deciding the Toeplitz conjecture.",
+      "quantifiers": "For each admissible state there must exist a finite term count, a weight per term and a local vector per term and per party. Equality is required for every pair of basis words.",
+      "scope_and_credit": "Definition Two explicitly uses full separability for the word separable in the multipartite setting. The target uses that definition for the conclusion of the authors’ Conjecture Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "012cd23a69a15223f190556d3b52e8ddf4204c6086ec1dd932fb64e31fa68069",
+  "repository": "lean4human/L4H-20261211-083853-AE0B-ChenChuQianShenToeplitzQubitSeparability",
+  "reviewer_operation": "site-review-aUP0kKX5oGCHe18R-tCVydYDDq7yCzgNvJIpfZyD8e4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the universal quantifiers and qubit domain, the symmetric subspace and normalized Dicke basis, the full Toeplitz expansion, the positive semidefinite and trace-one conditions, and the full separability conclusion. The paper’s Conjecture Two and conclusion item one refer to the same affirmative implication. Equations One Hundred Six and One Hundred Seven describe the same hypothesis. The coefficient parametrization exhausts the admissible density operators, so it accounts for the original universal quantifier over states.",
+  "source_digest": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94",
+  "target_id": "proposition"
+}

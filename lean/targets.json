@@ -24,6 +24,30 @@
           "value": "该猜想检验多量子比特对称密度矩阵在归一化 Dicke 基下具有实托普利茨形式，是否足以保证全可分性。"
         }
       },
+      "review": {
+        "boundary_cases": "Two parties are included. Both endpoint Dicke vectors are singleton words. Singular density matrices are permitted, and an empty convex combination is excluded by the weight sum.",
+        "correspondence": {
+          "conclusion": "Every qualifying state should admit a finite convex mixture of projectors onto tensor products of complex unit local vectors.",
+          "correspondence": "The target ranges over the coefficient vectors of all such operators. The normalized Dicke expansion makes the support condition automatic, and entrywise equality of the mixture gives operator equality.",
+          "definitions": "Page two gives the density condition, the symmetric range and the orthonormal Dicke basis. Page three, item two of Definition Two, fixes full separability. Page thirteen specifies the Dicke matrix.",
+          "hypotheses": "The state has at least two qubit parties, is positive semidefinite with trace one, has range in the symmetric subspace, and has real Dicke entries constant on diagonals of the same absolute distance.",
+          "reviewer": "site-review-aUP0kKX5oGCHe18R-tCVydYDDq7yCzgNvJIpfZyD8e4",
+          "scope": "The affirmative implication represents the question about Conjecture Two. Conclusion item two asks a distinct question about fully index-symmetric qutrit states.",
+          "source_statement": "Conjecture Two and Equations One Hundred Six and One Hundred Seven in Section Five, subsection D, page fourteen. Item one of the conclusion on that page explicitly asks whether the conjecture is true."
+        },
+        "dependencies": "The source correspondence uses the normalized Dicke basis and the paper’s definition of full separability. The frozen Lean declaration imports Mathlib and defines the relevant objects directly.",
+        "domains": "Finite natural party counts at least two, word bases with two local labels, real Toeplitz coefficients, complex matrix entries, and finite mixtures of unit complex local vectors.",
+        "evidence": {
+          "audit_sha256": "587c29d49e1cade21520f7a39106913bd79a0ef9b0e125799025893edbd4dcb8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "012cd23a69a15223f190556d3b52e8ddf4204c6086ec1dd932fb64e31fa68069"
+        },
+        "nonvacuity": "For every allowed party count a uniform density operator on the symmetric space has scalar Dicke matrix and satisfies the antecedents.",
+        "preparer": "site-publication-47b8f8ff7a218f1fa41ebc9e11a799dbcee56965",
+        "reviewer": "site-review-aUP0kKX5oGCHe18R-tCVydYDDq7yCzgNvJIpfZyD8e4",
+        "source_sha256": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94",
+        "target_digest": "9ddf09ca6336a0105dfc5836bed8c83f709e71d9717cd05f80800b92eef6c019"
+      },
       "source": {
         "authors": [
           "Lin Chen",
@@ -37,7 +61,7 @@
         "revision": "47b8f8ff7a218f1fa41ebc9e11a799dbcee56965",
         "sha256": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ddf09ca6336a0105dfc5836bed8c83f709e71d9717cd05f80800b92eef6c019"
     }
   }
