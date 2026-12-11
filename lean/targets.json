@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083853-AE0B-ChenChuQianShenToeplitzQubitSeparability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$, is every density matrix $\\rho$ on $(\\mathbb C^2)^{\\otimes d}$ whose range lies in the symmetric subspace and whose Dicke matrix has the real Toeplitz form below fully separable?",
+          "title": "Are symmetric multiqubit states with real Toeplitz Dicke matrices fully separable?",
+          "value": "The conjecture tests whether a real Toeplitz matrix in the normalized Dicke basis forces full separability of a symmetric multiqubit density matrix."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，在 $(\\mathbb C^2)^{\\otimes d}$ 上，像空间包含于对称子空间且 Dicke 矩阵具有下述实托普利茨形式的每个密度矩阵 $\\rho$，是否都全可分？",
+          "title": "Dicke 基下具有实托普利茨矩阵的多量子比特对称态是否全可分？",
+          "value": "该猜想检验多量子比特对称密度矩阵在归一化 Dicke 基下具有实托普利茨形式，是否足以保证全可分性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lin Chen",
+          "Delin Chu",
+          "Lilong Qian",
+          "Yi Shen"
+        ],
+        "locator": "Section Five, subsection D, Conjecture Two and Equations One Hundred Six and One Hundred Seven, page fourteen. Section Six, Conclusion, item one, on the same page.",
+        "path": "README.md",
+        "prior_credit": "Lin Chen, Delin Chu, Lilong Qian and Yi Shen state Conjecture Two and explicitly ask whether it holds.",
+        "revision": "47b8f8ff7a218f1fa41ebc9e11a799dbcee56965",
+        "sha256": "5bb0c7879d547dc38bcba4e534d1c4b1cc020b937383714086a9e941d6753d94"
+      },
+      "state": "preparing",
+      "target_digest": "9ddf09ca6336a0105dfc5836bed8c83f709e71d9717cd05f80800b92eef6c019"
+    }
+  }
 }
